@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template govuk-template--rebranded">
+<head>
+<meta charset="utf-8">
+<title>Enterprise Architecture Principles - OCTO Architecture resources - GOV.UK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/govuk-frontend@5.13.0/dist/govuk/govuk-frontend.min.css">
+<style>
+  /* -------------------------------------------------------------
+     Page-level styles that extend GOV.UK Frontend to match the
+     OCTO Architecture resources site. All colours and spacing use
+     the GOV.UK palette and spacing scale.
+     ------------------------------------------------------------- */
+  :root {
+    --govuk-blue: #1d70b8;
+    --govuk-dark-blue: #003078;
+    --govuk-light-grey: #f3f2f1;
+    --govuk-mid-grey: #b1b4b6;
+    --govuk-dark-grey: #505a5f;
+    --govuk-black: #0b0c0c;
+    --govuk-focus: #fd0;
+  }
+
+  /* Smooth scrolling for in-page anchors (motion-safe only) */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  /* Shared GOV.UK focus style for custom links/controls */
+  .app-service-nav__link:focus,
+  .app-navigation__link:focus {
+    outline: 3px solid transparent;
+    color: #0b0c0c;
+    background-color: var(--govuk-focus);
+    box-shadow: 0 -2px var(--govuk-focus), 0 4px #0b0c0c;
+    text-decoration: none;
+  }
+
+  /* Blue product header banner (as used across OCTO pages) */
+  .app-product-header {
+    background: var(--govuk-blue);
+    padding: 40px 0 45px;
+    border-bottom: 10px solid var(--govuk-dark-blue);
+  }
+  .app-product-header__title {
+    color: #fff;
+    font-family: "GDS Transport", arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.09;
+    font-size: 48px;
+    margin: 0 0 15px 0;
+    max-width: 30ch;
+  }
+  .app-product-header__description {
+    color: #fff;
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 24px;
+    line-height: 1.31;
+    margin: 0;
+    max-width: 60ch;
+  }
+  @media (max-width: 768px){
+    .app-product-header { padding: 25px 0 30px; border-bottom-width: 6px; }
+    .app-product-header__title { font-size: 32px; }
+    .app-product-header__description { font-size: 18px; }
+  }
+
+  /* Service navigation strip under the header (Home / Support / Contact) */
+  .app-service-nav { border-bottom: 1px solid var(--govuk-mid-grey); background: #fff; }
+  .app-service-nav__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+  .app-service-nav__item { margin: 0; }
+  .app-service-nav__link {
+    display: block;
+    padding: 15px 20px;
+    color: var(--govuk-blue);
+    text-decoration: none;
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    border-bottom: 4px solid transparent;
+  }
+  .app-service-nav__link:hover { color: var(--govuk-dark-blue); text-decoration: underline; }
+  .app-service-nav__link--active { color: var(--govuk-black); border-bottom-color: var(--govuk-blue); }
+  .app-service-nav__link--active:hover { text-decoration: none; }
+
+  /* Keep content off the browser edges below product header */
+  main.govuk-main-wrapper { padding-top: 30px; padding-bottom: 40px; }
+
+  /* ------------------------------------------------------------------
+     Left sidebar navigation (mirrors the GOV.UK Design System subnav).
+     Two-column layout: 220px sidebar + main content.
+     Collapses to a single column below 769px.
+     ------------------------------------------------------------------ */
+  .app-content-wrapper { display: flex; align-items: stretch; }
+  .app-sidebar {
+    background: var(--govuk-light-grey);
+    border-right: 1px solid var(--govuk-mid-grey);
+    width: 240px;
+    min-width: 240px;
+    padding: 25px 15px;
+  }
+  .app-main-content { flex: 1; padding: 25px 30px; min-width: 0; }
+  .app-navigation__heading {
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--govuk-dark-grey);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin: 25px 0 8px;
+    padding: 0 12px;
+  }
+  .app-navigation__heading:first-child { margin-top: 0; }
+  .app-navigation__list { list-style: none; margin: 0 0 10px; padding: 0; }
+  .app-navigation__item { margin-bottom: 1px; }
+  .app-navigation__link {
+    display: block;
+    padding: 8px 12px 8px 13px;
+    color: var(--govuk-blue);
+    text-decoration: none;
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.31;
+    border-left: 4px solid transparent;
+    transition: background-color .1s ease-in-out;
+  }
+  .app-navigation__link:hover {
+    background: #dbdad9;
+    color: var(--govuk-dark-blue);
+    text-decoration: underline;
+  }
+  .app-navigation__link--active {
+    background: #fff;
+    color: var(--govuk-black);
+    font-weight: 700;
+    border-left-color: var(--govuk-blue);
+    text-decoration: none;
+  }
+  .app-navigation__link--active:hover { background: #fff; color: var(--govuk-black); text-decoration: underline; }
+
+  @media (max-width: 768px){
+    .app-content-wrapper { flex-direction: column; }
+    .app-sidebar {
+      width: 100%;
+      min-width: 100%;
+      border-right: none;
+      border-bottom: 1px solid var(--govuk-mid-grey);
+    }
+    .app-main-content { padding: 20px 15px; }
+  }
+
+  /* Sticky sidebar on wider screens so it follows the reader */
+  @media (min-width: 769px){
+    .app-sidebar { position: sticky; top: 0; align-self: flex-start; max-height: 100vh; overflow-y: auto; }
+  }
+
+  /* Anchor offset so sticky elements don't hide headings */
+  [id] { scroll-margin-top: 20px; }
+
+  /* Principle blocks with numbered badge (step-by-step style) */
+  .app-principles { counter-reset: principle; }
+  .app-principle {
+    counter-increment: principle;
+    padding-top: 30px;
+    margin-bottom: 15px;
+    border-top: 2px solid #b1d4ee;
+    scroll-margin-top: 20px;
+  }
+  .app-principle__title {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .app-principle__title::before {
+    content: counter(principle);
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--govuk-blue);
+    color: #fff;
+    border-radius: 50%;
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    box-sizing: border-box;
+  }
+  .app-principle__statement {
+    font-weight: 700;
+    border-left: 5px solid var(--govuk-mid-grey);
+    padding-left: 15px;
+  }
+  .app-principle__subhead {
+    color: var(--govuk-dark-grey);
+    margin-top: 25px;
+  }
+
+  /* Back to top link */
+  .app-back-to-top { margin-top: 30px; }
+  .app-back-to-top__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "GDS Transport", arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  @media print {
+    .app-noprint { display: none !important; }
+    .app-sidebar { display: none; }
+    .app-main-content { padding: 0; }
+    body { font-size: 12pt; }
+    .app-product-header { padding: 20px 0; border-bottom: 2px solid #000; }
+    .app-principle { break-inside: avoid; }
+    .app-principle__title::before { background: none; color: #000; border: 2px solid #000; }
+  }
+</style>
+</head>
+<body class="govuk-template__body">
+<script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+<!-- GOV.UK header (rebranded) -->
+<header class="govuk-header" data-module="govuk-header">
+  <div class="govuk-header__container govuk-width-container">
+    <div class="govuk-header__logo">
+      <a href="https://architecture.cddo.cabinetoffice.gov.uk/" class="govuk-header__link govuk-header__link--homepage">
+        <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 60" height="30" width="162" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK">
+          <title>GOV.UK</title>
+          <g>
+            <circle cx="20" cy="17.6" r="3.7"/>
+            <circle cx="10.2" cy="23.5" r="3.7"/>
+            <circle cx="3.7" cy="33.2" r="3.7"/>
+            <circle cx="31.7" cy="30.6" r="3.7"/>
+            <circle cx="43.3" cy="17.6" r="3.7"/>
+            <circle cx="53.2" cy="23.5" r="3.7"/>
+            <circle cx="59.7" cy="33.2" r="3.7"/>
+            <circle cx="31.7" cy="30.6" r="3.7"/>
+            <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+          </g>
+          <circle class="govuk-logo-dot" cx="226" cy="36" r="7.3"/>
+          <path d="M93.94 41.25c.4 1.81 1.2 3.21 2.21 4.62 1 1.4 2.21 2.41 3.61 3.21s3.21 1.2 5.22 1.2 3.61-.4 4.82-1c1.4-.6 2.41-1.4 3.21-2.41.8-1 1.4-2.01 1.61-3.01s.4-2.01.4-3.01v.14h-10.86v-7.02h20.07v24.08h-8.03v-5.56c-.6.8-1.38 1.61-2.19 2.41-.8.8-1.81 1.2-2.81 1.81-1 .4-2.21.8-3.41 1.2s-2.41.4-3.81.4a18.56 18.56 0 0 1-14.65-6.63c-1.6-2.01-3.01-4.41-3.81-7.02s-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83a20.45 20.45 0 0 1 19.46-13.65c3.21 0 4.01.2 5.82.8 1.81.4 3.61 1.2 5.02 2.01 1.61.8 2.81 2.01 4.01 3.21s2.21 2.61 2.81 4.21l-7.63 4.41c-.4-1-1-1.81-1.61-2.61-.6-.8-1.4-1.4-2.21-2.01-.8-.6-1.81-1-2.81-1.4-1-.4-2.21-.4-3.61-.4-2.01 0-3.81.4-5.22 1.2-1.4.8-2.61 1.81-3.61 3.21s-1.61 2.81-2.21 4.62c-.4 1.81-.6 3.71-.6 5.42s.8 5.22.8 5.22Zm57.8-27.9c3.21 0 6.22.6 8.63 1.81 2.41 1.2 4.82 2.81 6.62 4.82S170.2 24.39 171 27s1.4 5.62 1.4 8.83-.4 6.02-1.4 8.83-2.41 5.02-4.01 7.02-4.01 3.61-6.62 4.82-5.42 1.81-8.63 1.81-6.22-.6-8.63-1.81-4.82-2.81-6.42-4.82-3.21-4.41-4.01-7.02-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83 2.41-5.02 4.01-7.02 4.01-3.61 6.42-4.82 5.42-1.81 8.63-1.81Zm0 36.73c1.81 0 3.61-.4 5.02-1s2.61-1.81 3.61-3.01 1.81-2.81 2.21-4.41c.4-1.81.8-3.61.8-5.62 0-2.21-.2-4.21-.8-6.02s-1.2-3.21-2.21-4.62c-1-1.2-2.21-2.21-3.61-3.01s-3.21-1-5.02-1-3.61.4-5.02 1c-1.4.8-2.61 1.81-3.61 3.01s-1.81 2.81-2.21 4.62c-.4 1.81-.8 3.61-.8 5.62 0 2.41.2 4.21.8 6.02.4 1.81 1.2 3.21 2.21 4.41s2.21 2.21 3.61 3.01c1.4.8 3.21 1 5.02 1Zm36.32 7.96-12.24-44.15h9.83l8.43 32.77h.4l8.23-32.77h9.83L200.3 58.04h-12.24Zm74.14-7.96c2.18 0 3.51-.6 3.51-.6 1.2-.6 2.01-1 2.81-1.81s1.4-1.81 1.81-2.81a13 13 0 0 0 .8-4.01V13.9h8.63v28.15c0 2.41-.4 4.62-1.4 6.62-.8 2.01-2.21 3.61-3.61 5.02s-3.41 2.41-5.62 3.21-4.62 1.2-7.02 1.2-5.02-.4-7.02-1.2c-2.21-.8-4.01-1.81-5.62-3.21s-2.81-3.01-3.61-5.02-1.4-4.21-1.4-6.62V13.9h8.63v26.95c0 1.61.2 3.01.8 4.01.4 1.2 1.2 2.21 2.01 2.81.8.8 1.81 1.4 2.81 1.81 0 0 1.34.6 3.51.6Zm34.22-36.18v18.92l15.65-18.92h10.82l-15.03 17.32 16.03 26.83h-10.21l-11.44-20.21-5.62 6.22v13.99h-8.83V13.9"/>
+        </svg>
+      </a>
+    </div>
+    <div class="govuk-header__content">
+      <a href="https://architecture.cddo.cabinetoffice.gov.uk/" class="govuk-header__link govuk-header__service-name">
+        OCTO Enterprise Architecture
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Service navigation strip (matches OCTO site pattern) -->
+<nav class="app-service-nav app-noprint" aria-label="Service">
+  <div class="govuk-width-container">
+    <ul class="app-service-nav__list">
+      <li class="app-service-nav__item"><a class="app-service-nav__link" href="https://architecture.cddo.cabinetoffice.gov.uk/">Home</a></li>
+      <li class="app-service-nav__item"><a class="app-service-nav__link app-service-nav__link--active" href="#" aria-current="page">Enterprise Architecture Principles</a></li>
+      <li class="app-service-nav__item"><a class="app-service-nav__link" href="#">Support</a></li>
+      <li class="app-service-nav__item"><a class="app-service-nav__link" href="#">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="govuk-width-container app-noprint">
+  <div class="govuk-phase-banner">
+    <p class="govuk-phase-banner__content">
+      <strong class="govuk-tag govuk-phase-banner__content__tag">Alpha</strong>
+      <span class="govuk-phase-banner__text">
+        This page is an Alpha version and is not an official GOV.UK page. It should only be used in the context of developing the content for future publication.
+      </span>
+    </p>
+  </div>
+</div>
+
+<!-- Blue product header block (matches OCTO pages) -->
+<div class="app-product-header">
+  <div class="govuk-width-container">
+    <h1 class="app-product-header__title">Enterprise Architecture Principles</h1>
+    <p class="app-product-header__description">Nine enduring principles to guide how UK government designs, invests in, assures and evolves its digital, data and technology capabilities.</p>
+  </div>
+</div>
+
+<main id="main-content" role="main">
+  <div class="app-content-wrapper">
+
+    <!-- Left sidebar (contextual navigation) -->
+    <aside class="app-sidebar app-noprint" aria-label="Contents">
+      <h2 class="app-navigation__heading">This page</h2>
+      <ul class="app-navigation__list">
+        <li class="app-navigation__item"><a class="app-navigation__link app-navigation__link--active" href="#about">About these principles</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#how-to-use">How to use them</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#mandatory-standards">Relationship to standards</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#contribute">Contribute and feedback</a></li>
+      </ul>
+
+      <h2 class="app-navigation__heading">The nine principles</h2>
+      <ul class="app-navigation__list">
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#p1">1. Create measurable public value</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#p2">2. Design around users, outcomes, place and inclusion</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#p3">3. Know your estate</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#p4">4. Reuse, share and connect</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#p5">5. Data as shared national infrastructure</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#p6">6. Be open and transparent</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#p7">7. Secure, private and resilient by design</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#p8">8. AI-ready, agent-ready and adaptable</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="#p9">9. Govern, assure and improve</a></li>
+      </ul>
+
+      <h2 class="app-navigation__heading">Other useful resources</h2>
+      <ul class="app-navigation__list">
+        <li class="app-navigation__item"><a class="app-navigation__link" href="https://architecture.cddo.cabinetoffice.gov.uk/digital-capability-model/" target="_blank" rel="noreferrer">Digital technology capability model</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="https://architecture.cddo.cabinetoffice.gov.uk/citizen-facing-architecture/" target="_blank" rel="noreferrer">Citizen facing architecture</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="https://architecture.cddo.cabinetoffice.gov.uk/gds-local/" target="_blank" rel="noreferrer">Local Government Architecture Model</a></li>
+        <li class="app-navigation__item"><a class="app-navigation__link" href="https://architecture.cddo.cabinetoffice.gov.uk/ai-technology-enablement/" target="_blank" rel="noreferrer">AI Technology Enablement</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main content -->
+    <div class="app-main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <h2 class="govuk-heading-l" id="about">About these principles</h2>
+          <p class="govuk-body">Enterprise architecture principles are general rules and guidelines that inform and support decisions on how government should design and deliver services, to align with its vision and objectives. They are intended to be enduring and seldom amended. They reflect a level of consensus across the enterprise and embody the spirit and thinking of the architecture.</p>
+          <p class="govuk-body">Discovery, user research and requirements gathering provide user needs, which inform what a service does. These principles provide guidance on <em>how</em> services should be architected to meet those needs. They should be applied alongside the <a class="govuk-link" href="https://www.gov.uk/service-manual/service-standard">UK Government Service Standard</a> and the <a class="govuk-link" href="https://www.gov.uk/guidance/the-technology-code-of-practice">Technology Code of Practice</a>.</p>
+          <p class="govuk-body">People, place and devolution run as a theme through the whole set, signalling that place is a lens on everything government builds, not a separate concern. The principles are intended to be used by senior leaders, architects, product and service owners, commercial teams and assurance bodies to shape decisions consistently across central, regional and local government.</p>
+
+          <h2 class="govuk-heading-l" id="how-to-use">How to use them</h2>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>Use the principles to frame architecture decisions early, not to retrospectively justify them.</li>
+            <li>Treat the mandatory standards as the compliance floor; use these principles to make good choices on top of them.</li>
+            <li>Use the rationale to explain intent to non-technical stakeholders, and the implications to shape design, standards and assurance questions.</li>
+            <li>Where principles conflict in a specific decision, make the trade-off explicit and record it.</li>
+            <li>Exceptions are permitted, but should be time-bound, documented and reviewed.</li>
+          </ul>
+
+          <h2 class="govuk-heading-l" id="mandatory-standards">Relationship to mandatory standards</h2>
+          <div class="govuk-inset-text">
+            <p class="govuk-body">These principles sit on top of, and require compliance with, the mandatory cross-government standards. They guide how to make good architecture choices within those obligations; they are not an alternative to them.</p>
+            <p class="govuk-body">Mandatory or strongly expected obligations include:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>the Technology Code of Practice and the Service Standard, assessed through the spend control process;</li>
+              <li>the cross-government Secure by Design approach and the Government Cyber Security Standard, with alignment to the relevant central cyber assessment framework and target profile;</li>
+              <li>the Cloud First policy (default to public cloud), and open source and open standards expectations;</li>
+              <li>data protection, accessibility and records obligations set out in law and cross-government policy.</li>
+            </ul>
+            <p class="govuk-body" style="margin-bottom:0">Where a principle cannot be met because of a mandatory obligation, or an obligation cannot be met because of technology constraints, the trade-off must be made explicit, evidenced and time-bound, with a clear route back to compliance.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="govuk-heading-l">The nine principles</h2>
+      <p class="govuk-body">Each principle is expressed with a short statement, a rationale (why it matters) and implications (what it means in practice).</p>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds app-principles">
+
+          <section class="app-principle" id="p1">
+            <h3 class="govuk-heading-m app-principle__title">Create measurable public value</h3>
+            <p class="govuk-body app-principle__statement">Every architecture decision must create measurable public value &ndash; whether through better outcomes for citizens and businesses, improved efficiency, stronger resilience, reduced risk or greater strategic capability &ndash; at a cost the state can sustain across the whole life of the capability, and regardless of where in the country a citizen lives.</p>
+            <h4 class="govuk-heading-s app-principle__subhead">Rationale</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Public money must be spent on outcomes, not activity or novelty.</li>
+              <li>Without measurable value, architecture decisions drift towards local preference and vendor influence.</li>
+              <li>Value framing anchors architecture decisions to policy intent, ministerial priorities and citizen outcomes.</li>
+              <li>Chronic under-investment in &lsquo;run&rsquo; is a root cause of ageing technology; funding must cover the whole life, not just build.</li>
+              <li>Value that is concentrated in some places and absent in others is not good value; architecture should help close, not widen, geographic gaps in outcomes.</li>
+            </ul>
+            <h4 class="govuk-heading-s app-principle__subhead">Implications</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Every material architecture decision must have a stated outcome, benefit or risk-reduction rationale.</li>
+              <li>Benefits should be measurable through service performance, adoption, cost-to-serve, risk reduction, reuse, user satisfaction or reduced technical debt.</li>
+              <li>Value cases must reflect whole-life cost, including sustainable funding for maintenance and modernisation.</li>
+              <li>Assess value across places, not just at the centre: shared capability should be available to, and adaptable by, every locality so it does not entrench a postcode lottery.</li>
+              <li>Decisions should weigh building and retaining capability in-house against long-term dependence on external contractors.</li>
+              <li>Exceptions may be valid for security, resilience, legal, regulatory or strategic reasons, but must be explicit.</li>
+              <li>Architecture governance should require value framing at the point of decision, not after delivery.</li>
+            </ul>
+          </section>
+
+          <section class="app-principle" id="p2">
+            <h3 class="govuk-heading-m app-principle__title">Design around users, outcomes, place and inclusion</h3>
+            <p class="govuk-body app-principle__statement">Government architecture must start from the needs of users and the outcomes government is trying to achieve, ensuring services are accessible, inclusive and usable across channels, communities and places, and are designed with communities rather than done to them.</p>
+            <h4 class="govuk-heading-s app-principle__subhead">Rationale</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Government services exist to serve people, businesses and public servants, not to serve systems.</li>
+              <li>Whole-journey outcomes cross departmental and tier boundaries, so architecture must too.</li>
+              <li>Most services citizens experience are delivered locally or regionally; design that ignores place will not serve real journeys.</li>
+              <li>Accessibility, inclusion, assisted digital and trust are core public sector obligations.</li>
+              <li>Ignoring user reality is one of the most common causes of failed transformation and stranded technical debt.</li>
+            </ul>
+            <h4 class="govuk-heading-s app-principle__subhead">Implications</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Architecture should support whole user journeys and life events, not just individual departmental systems.</li>
+              <li>Internal users, operational teams, policy teams, local delivery partners, suppliers and AI agents should also be treated as users.</li>
+              <li>Treat local government, Strategic Authorities / mayoral bodies and the wider public sector (health, police, transport, housing, skills) as first-class users and delivery partners, not afterthoughts.</li>
+              <li>Support joined-up journeys around a place and a person across the central&ndash;regional&ndash;local boundary.</li>
+              <li>Accessibility, inclusion, language, channel choice and continuity must be considered early.</li>
+              <li>Work with communities, not to them: make relevant decisions and performance visible to local citizens and leaders.</li>
+              <li>Architecture must not optimise back-office convenience at the expense of user outcomes.</li>
+              <li>Service, product, policy and architecture teams should co-design, not sequence handoffs.</li>
+            </ul>
+          </section>
+
+          <section class="app-principle" id="p3">
+            <h3 class="govuk-heading-m app-principle__title">Know your estate</h3>
+            <p class="govuk-body app-principle__statement">Government must maintain a shared, evidence-based and continuously updated view of its systems, services, data, dependencies, contracts and modernisation risk &ndash; at departmental, regional, local and cross-government level.</p>
+            <h4 class="govuk-heading-s app-principle__subhead">Rationale</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>You cannot rewire, reuse or modernise what you cannot see; visibility is the precondition for firmer foundations.</li>
+              <li>Modernisation risk can only be prioritised and funded when ageing and legacy systems are discovered, classified and made visible.</li>
+              <li>Duplication and concentration risk are invisible without a portfolio-level view across departments and tiers.</li>
+              <li>Local government reorganisation and coterminous boundaries create both disruption and a once-in-a-generation chance to rationalise systems and data &ndash; which needs a clear estate picture.</li>
+              <li>Evidence-based spend control and reuse depend on an authoritative, queryable record of what already exists.</li>
+            </ul>
+            <h4 class="govuk-heading-s app-principle__subhead">Implications</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Departments and local bodies should maintain current asset and dependency registers, with ageing and legacy systems risk-classified.</li>
+              <li>Automated discovery and scanning should be preferred over point-in-time manual returns where practical.</li>
+              <li>Capability, application, data and contract information should feed a federated view that spans central, regional and local government.</li>
+              <li>Critical dependencies should be identifiable, with a published register and clear escalation paths.</li>
+              <li>Estate data should be good enough to support reuse-before-build checks and portfolio heat-mapping.</li>
+              <li>Estate visibility should be treated as a shared capability, not a one-off audit.</li>
+            </ul>
+          </section>
+
+          <section class="app-principle" id="p4">
+            <h3 class="govuk-heading-m app-principle__title">Reuse, share and connect &ndash; build once, use many</h3>
+            <p class="govuk-body app-principle__statement">Government must reuse and share existing capabilities, platforms, patterns and data before buying or building new, and must build capabilities that are interoperable, composable and machine-consumable so they can be safely connected and reused by other services, departments, tiers of government, partners and AI agents. Apply subsidiarity: provide common capability as shared national rails, while keeping delivery, configuration and decision rights as close to the place as is effective.</p>
+            <h4 class="govuk-heading-s app-principle__subhead">Rationale</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Duplication across departments and localities creates cost, complexity, inconsistency and risk.</li>
+              <li>A &lsquo;build once, use many&rsquo; model creates the shared building blocks and data-sharing rails that let services, departments and tiers reuse capability safely.</li>
+              <li>Interoperability is the foundation of cross-government journeys and of technology modernisation via strangler patterns.</li>
+              <li>Well-designed common rails let places make the right choices for themselves; over-centralised, single-instance designs impose the wrong choices on places.</li>
+              <li>Cloud is the default delivery model under the Cloud First policy; the strategic question is which shared platform, and how to retain exit and portability.</li>
+              <li>Open standards and well-designed interfaces protect long-term flexibility and portability.</li>
+            </ul>
+            <h4 class="govuk-heading-s app-principle__subhead">Implications</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>&lsquo;Reuse and share first&rsquo; should be the default; new build must have a clear justification.</li>
+              <li>Common capabilities (identity, notifications, payments, exchange, registers) should be treated as national assets, consumable by local and regional government and the wider public sector, not only central departments.</li>
+              <li>Every capability should be assessed as commodity, common, differentiating or place-specific, with different treatment for each; commodity and common capabilities should be offered as shared rails.</li>
+              <li>Apply subsidiarity: default to the lowest effective level for delivery and configuration, while sharing common building blocks nationally.</li>
+              <li>Avoid designs that lock delivery into a single central instance where a place-configurable or federated model would better serve local accountability.</li>
+              <li>Support local government reorganisation with reusable patterns for merging, separating and rationalising systems, data and contracts.</li>
+              <li>Consistent with Cloud First, default to public cloud and SaaS; the order of preference is shared government platform, then SaaS, then configured COTS, then PaaS, then IaaS, then bespoke build.</li>
+              <li>COTS and SaaS should be configured and integrated, not heavily customised; build is reserved for differentiating capability.</li>
+              <li>APIs, events and schemas should be designed as products, with discoverable catalogues and open standards.</li>
+              <li>Critical services should retain explicit exit strategies, portability plans and data repatriation routes, and open standards should be used to keep options open.</li>
+              <li>Services should be safely exposable to authorised systems and AI agents through controlled, auditable interfaces.</li>
+              <li>Point-to-point integration should be avoided where shared patterns or platforms exist; retirement and decommissioning should be planned from the start.</li>
+            </ul>
+          </section>
+
+          <section class="app-principle" id="p5">
+            <h3 class="govuk-heading-m app-principle__title">Treat data as shared national infrastructure</h3>
+            <p class="govuk-body app-principle__statement">Data must be designed, governed, shared and protected as shared national infrastructure &ndash; across central, regional and local government &ndash; with quality, meaning, lineage, access and reuse considered from the start.</p>
+            <h4 class="govuk-heading-s app-principle__subhead">Rationale</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Modern public services, analytics, AI and automation all depend on high-quality, well-governed data.</li>
+              <li>Data trapped inside departmental or local systems, or proprietary products, limits transformation and creates risk.</li>
+              <li>Joining services up around a place and a person requires data to flow safely across the central&ndash;regional&ndash;local boundary and the wider public service family.</li>
+              <li>Data sharing is a policy, legal and ethical challenge as much as a technical one.</li>
+              <li>Treating data as shared infrastructure that can be safely shared and reused aligns UK government with global thinking (Estonia, Singapore, India, New Zealand).</li>
+            </ul>
+            <h4 class="govuk-heading-s app-principle__subhead">Implications</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Data models, metadata, ownership, quality and lineage must be part of architecture decisions from the start.</li>
+              <li>Data should be shared by default where lawful, ethical, secure and proportionate.</li>
+              <li>Design for coterminosity and interoperability so data can be joined up across central, regional, local and wider public-service boundaries.</li>
+              <li>Enable place-based data sharing (aligned to structures such as a Mayoral Data Council) with the same governance, security and privacy expectations as national data.</li>
+              <li>Access should be granular, auditable and policy-driven, supported by consent and trust frameworks.</li>
+              <li>Registers, exchanges and canonical data sources should be treated as strategic capabilities.</li>
+              <li>Departments and local bodies should avoid locking critical data inside proprietary formats.</li>
+              <li>Data readiness for AI and automation should be an explicit architectural consideration.</li>
+            </ul>
+          </section>
+
+          <section class="app-principle" id="p6">
+            <h3 class="govuk-heading-m app-principle__title">Be open and transparent</h3>
+            <p class="govuk-body app-principle__statement">Government should work in the open by default: publishing source code, using and contributing to open source and open standards, and making architecture decisions and service performance visible &ndash; nationally and locally &ndash; unless there is a clear and justified reason not to.</p>
+            <h4 class="govuk-heading-s app-principle__subhead">Rationale</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Public services are built with public money, so their code should be available to reuse and build on unless there is good reason not to (Service Standard point 12).</li>
+              <li>Openness improves quality, security and accountability, and reduces duplication and supplier lock-in (Technology Code of Practice point 3).</li>
+              <li>Open standards let government technology interoperate, upgrade and expand, and are a practical enabler of portability across tiers (Technology Code of Practice point 4).</li>
+              <li>Transparency of decisions and performance builds public trust and sharpens accountability &ndash; nationally and locally.</li>
+            </ul>
+            <h4 class="govuk-heading-s app-principle__subhead">Implications</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>New source code should be open and reusable by default, under appropriate licences, with a convincing explanation where specific code must stay closed.</li>
+              <li>It remains appropriate to keep some code or data closed &ndash; for example keys and credentials, fraud-detection algorithms and unannounced policy.</li>
+              <li>Teams should use and contribute to open standards, common components and patterns, and give equal consideration to open source when choosing technology.</li>
+              <li>Architecture decisions should be recorded and shareable (for example via an ADR framework), so decision context is not lost.</li>
+              <li>Success measures and performance data should be defined and, where appropriate, published &ndash; including at place level so local leaders and citizens can see them.</li>
+              <li>Reusable artefacts, patterns and guidance should be published to a common front door and kept current.</li>
+            </ul>
+          </section>
+
+          <section class="app-principle" id="p7">
+            <h3 class="govuk-heading-m app-principle__title">Secure, private and resilient by design</h3>
+            <p class="govuk-body app-principle__statement">Security, privacy, resilience and operational continuity must be designed in from the start and continually assured, proportionate to the criticality, risk and public trust implications of the service, in line with the mandatory cross-government Secure by Design approach.</p>
+            <h4 class="govuk-heading-s app-principle__subhead">Rationale</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Public trust depends on services being safe, private and reliable, especially as government adopts AI and shared platforms.</li>
+              <li>Security and privacy problems are exponentially more expensive to fix after delivery.</li>
+              <li>Resilience is a national and local concern: many government and local public services are effectively critical national infrastructure.</li>
+              <li>Recent incidents show that supply-chain and third-party weaknesses can disrupt essential public services.</li>
+              <li>AI, automation and agentic systems introduce new risks that traditional assurance was not designed for.</li>
+            </ul>
+            <h4 class="govuk-heading-s app-principle__subhead">Implications</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Services must follow the mandatory cross-government Secure by Design approach and the Government Cyber Security Standard, evidenced through spend controls.</li>
+              <li>Security and resilience should be aligned to the relevant central cyber assessment framework and target profile, set proportionate to the service&rsquo;s criticality.</li>
+              <li>Move from point-in-time accreditation to continual assurance across the whole service lifecycle.</li>
+              <li>Threat modelling, privacy assessment, resilience assessment and operational readiness must happen early and iteratively.</li>
+              <li>Systems should be observable and recoverable, with explicit RTO, RPO, failover, incident response and continuity patterns for critical services.</li>
+              <li>Secure by design, zero-trust, identity, least privilege and strong audit should be default, not aspirational.</li>
+              <li>Supply-chain and third-party security must be assessed and managed, including supplier and platform concentration and single-point-of-failure risk.</li>
+              <li>AI-specific risks (prompt injection, data leakage, model misuse, hallucination, autonomous action) must be explicitly addressed, with human control preserved for high-impact decisions.</li>
+            </ul>
+          </section>
+
+          <section class="app-principle" id="p8">
+            <h3 class="govuk-heading-m app-principle__title">Make government AI-ready, agent-ready and adaptable by design</h3>
+            <p class="govuk-body app-principle__statement">Government architecture must actively create the conditions for AI, automation and agentic services to operate safely, lawfully, transparently and under meaningful human control &ndash; and must stay adaptable, so government can change cloud provider, substitute technology components and rework integrations where this makes sense and adds future-proofing.</p>
+            <h4 class="govuk-heading-s app-principle__subhead">Rationale</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>AI and agentic systems will be part of how government delivers services within this decade, and the technology is moving fast, so architecture must stay adaptable rather than locked to today&rsquo;s choices.</li>
+              <li>Without deliberate architecture, AI risks amplifying ageing technology, security weaknesses and data quality issues.</li>
+              <li>Agent-ready architecture (APIs, identity, permissions, audit, metadata, catalogues) is the same architecture that supports firmer foundations, data sharing and place-based delivery.</li>
+              <li>Flexibility &ndash; the ability to change cloud provider, substitute components and re-point integrations &ndash; protects value, manages concentration risk and keeps future options open as the market and models evolve.</li>
+              <li>Flexibility is a means, not an end: it should be pursued where it makes sense and adds future-proofing, not gold-plated everywhere at disproportionate cost.</li>
+              <li>The AI Playbook sets policy expectations; architecture must translate them into practical design.</li>
+            </ul>
+            <h4 class="govuk-heading-s app-principle__subhead">Implications</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>AI use cases must have a clear public value case, not just novelty.</li>
+              <li>Agentic AI must operate within defined permissions, audit trails, policy constraints and human escalation routes.</li>
+              <li>Design for portability and avoid deep lock-in to a single cloud provider, model or vendor where a portable or multi-vendor option is viable; use open standards and clean interfaces so components can be substituted.</li>
+              <li>Favour modular, loosely coupled designs so cloud services, models, technology components and integrations can be replaced without re-engineering the whole service.</li>
+              <li>Apply flexibility proportionately: weigh the cost of keeping options open against the value and future-proofing it delivers, and record the trade-off.</li>
+              <li>Government services should be discoverable, described and safely consumable by authorised agents.</li>
+              <li>Underlying data must be good enough, lawful and appropriate for the intended AI use.</li>
+              <li>Model choice, hosting, provenance, evaluation and assurance must be explicit design decisions, kept reviewable as the market and technology evolve.</li>
+              <li>Accountability must remain with public servants; AI augments, it does not replace, accountable decision-making.</li>
+            </ul>
+          </section>
+
+          <section class="app-principle" id="p9">
+            <h3 class="govuk-heading-m app-principle__title">Govern, assure and continuously improve the estate</h3>
+            <p class="govuk-body app-principle__statement">Architecture must be governed through proportionate standards, patterns, assurance and feedback loops, must comply with the mandatory cross-government standards, and the estate &ndash; its people and its environmental footprint &ndash; must continuously improve through measurement, learning, skills investment and decommissioning, across central, regional and local government.</p>
+            <h4 class="govuk-heading-s app-principle__subhead">Rationale</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Principles only create value if they influence spend controls, service assessments, design authorities and operational reviews.</li>
+              <li>Compliance with mandatory standards is the floor; proportionate governance must enable delivery, not obstruct it.</li>
+              <li>Firmer foundations, technology modernisation and place-based reform are long-term programmes that require sustained assurance and improvement.</li>
+              <li>Sustainability (environmental, financial, operational and skills) is an architectural concern, not an afterthought.</li>
+              <li>A skilled, multidisciplinary workforce &ndash; in the centre and in local delivery &ndash; is a foundation in its own right; over-reliance on external contractors weakens the state.</li>
+            </ul>
+            <h4 class="govuk-heading-s app-principle__subhead">Implications</h4>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Principles and mandatory standards must be embedded in spend controls, service assessments, design authorities and architecture review boards.</li>
+              <li>Standards, patterns and reference architectures must be discoverable, reusable and kept current.</li>
+              <li>Exceptions must be transparent, time-bound and reviewed, with a clear route back to compliance.</li>
+              <li>Portfolio-level architecture views should be maintained across central, regional and local government to see duplication, risk and modernisation need across the whole system.</li>
+              <li>Governance should include local and regional government and the wider public sector as participants, not just subjects of central assurance.</li>
+              <li>Environmental sustainability, operational cost and skills sustainability should be part of architecture decisions.</li>
+              <li>Multidisciplinary team capability and in-house skills should be built deliberately &ndash; nationally and locally &ndash; reducing avoidable contractor dependency.</li>
+              <li>Learning loops should feed back into principles, standards and patterns as government, technology and policy evolve.</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--l">
+
+          <h2 class="govuk-heading-l" id="contribute">Contribute and feedback</h2>
+          <p class="govuk-body">These principles are a working draft and are developed in the open. Suggestions and pull requests are welcome via the repository, or contact the enterprise architecture team.</p>
+          <p class="govuk-body"><a class="govuk-link" href="mailto:publicsector.architecture@dsit.gov.uk">publicsector.architecture@dsit.gov.uk</a></p>
+
+          <div class="app-back-to-top app-noprint">
+            <a class="govuk-link app-back-to-top__link" href="#main-content">
+              <svg role="presentation" focusable="false" xmlns="http://www.w3.org/2000/svg" width="13" height="17" viewBox="0 0 13 17" aria-hidden="true">
+                <path fill="currentColor" d="M6.5 0L0 6.5 1.4 8l4-4v12.7h2V4l4.3 4L13 6.4z"></path>
+              </svg>
+              Back to top
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- GOV.UK footer (rebranded) -->
+<footer class="govuk-footer app-noprint" role="contentinfo">
+  <div class="govuk-width-container">
+    <div class="govuk-footer__meta">
+      <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+        <h2 class="govuk-visually-hidden">Support links</h2>
+        <ul class="govuk-footer__inline-list">
+          <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Help</a></li>
+          <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Cookies</a></li>
+          <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Contact</a></li>
+          <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Terms and conditions</a></li>
+          <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="#">Accessibility statement</a></li>
+        </ul>
+        <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+          <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-54.5 0-98.6 44.1-98.6 98.6s44.1 98.6 98.6 98.6c33.7 0 63.5-16.9 81.3-42.7z"/>
+          <path fill="currentColor" d="M50.7 133.9V.1L0 32.4v161.1h112.4v-50.7zm151.1 0h-90.6v-9.6h60.5V80.2h-60.5v-9.6h90.6V19.9h-141v174.7h141z"/>
+        </svg>
+        <span class="govuk-footer__licence-description">
+          All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+        </span>
+      </div>
+      <div class="govuk-footer__meta-item">
+        <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sidebar scrollspy: highlights the section currently in view.
+  (function () {
+    var links = Array.prototype.slice.call(
+      document.querySelectorAll('.app-navigation__link[href^="#"]')
+    );
+    var map = {};
+    var targets = [];
+    links.forEach(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) { map[id] = link; targets.push(el); }
+    });
+
+    function setActive(id) {
+      links.forEach(function (l) { l.classList.remove('app-navigation__link--active'); });
+      if (map[id]) map[id].classList.add('app-navigation__link--active');
+    }
+
+    if ('IntersectionObserver' in window && targets.length) {
+      var visible = [];
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var idx = visible.indexOf(entry.target);
+          if (entry.isIntersecting) {
+            if (idx === -1) visible.push(entry.target);
+          } else if (idx > -1) {
+            visible.splice(idx, 1);
+          }
+        });
+        var top = null, topY = Infinity;
+        visible.forEach(function (el) {
+          var y = el.getBoundingClientRect().top;
+          if (y < topY) { topY = y; top = el; }
+        });
+        if (top) setActive(top.id);
+      }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+      targets.forEach(function (t) { observer.observe(t); });
+    }
+
+    // Immediate highlight on click for responsiveness.
+    links.forEach(function (link) {
+      link.addEventListener('click', function () {
+        var id = link.getAttribute('href').slice(1);
+        if (map[id]) setActive(id);
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
